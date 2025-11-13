@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Pass custom headers to PHP
+RewriteCond %{HTTP:X-API-Key} ^(.*)$
+RewriteRule .* - [E=HTTP_X_API_KEY:%1]
+
+# If the request is for a valid file, serve it
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Otherwise, route everything to index.php
+RewriteRule ^(.*)$ index.php [QSA,L]
